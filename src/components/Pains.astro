@@ -1,0 +1,40 @@
+---
+import { pains } from '../lib/site';
+---
+
+<section id="problema" class="border-t border-ink/12 py-20 md:py-28">
+  <div class="mx-auto max-w-[1440px] px-6 md:px-10">
+    <div class="grid gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-5">
+        <p class="label" data-reveal-item>02 — el problema</p>
+        <h2 class="display-lg mt-5 max-w-[14ch]" data-split-heading>
+          Casi nunca es la receta.
+        </h2>
+        <p class="mt-6 max-w-[36ch] text-base leading-relaxed text-graphite" data-reveal-item>
+          El desarrollo funciona en la mesada. El problema aparece cuando el proceso tiene que
+          repetirlo quinientas veces con los equipos que hay.
+        </p>
+      </div>
+
+      <ol class="lg:col-span-6 lg:col-start-7">
+        {
+          pains.map((pain, index) => (
+            <li class="border-t border-ink/12 py-8 first:border-t-0 first:pt-0 lg:py-10" data-reveal-item>
+              <div class="flex items-baseline gap-4">
+                <span class="label shrink-0 text-[0.6875rem]">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <div>
+                  <h3 class="display-md">{pain.title}</h3>
+                  <p class="mt-3 max-w-[46ch] text-[0.95rem] leading-relaxed text-graphite">
+                    {pain.body}
+                  </p>
+                </div>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>

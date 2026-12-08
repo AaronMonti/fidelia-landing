@@ -1,0 +1,782 @@
+@import 'tailwindcss';
+@import '@fontsource/instrument-serif/400.css';
+@import '@fontsource-variable/inter/index.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+
+@theme {
+  --color-bone: #f1ede4;
+  --color-paper: #faf7f1;
+  --color-ink: #14120f;
+  --color-graphite: #57534a;
+  --color-tan: #c7b8a0;
+  --color-iodine: #423a75;
+  --color-iodine-soft: #6e63a8;
+  --color-error: #a3372d;
+
+  --font-display: 'Instrument Serif', 'Times New Roman', serif;
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', monospace;
+
+  /* Curva propia: las de CSS son demasiado débiles para UI */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-bone);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* clip en vez de hidden: no crea un contenedor de scroll */
+    overflow-x: clip;
+  }
+
+  /* Los anchors no quedan debajo de la nav fija, también sin JS */
+  section[id],
+  main[id] {
+    scroll-margin-top: 68px;
+  }
+
+  ::selection {
+    background-color: var(--color-iodine);
+    color: var(--color-bone);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-iodine);
+    outline-offset: 3px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@layer components {
+  /* Etiqueta técnica: mono, versalitas, tracking amplio */
+  .label {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    line-height: 1.4;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-graphite);
+  }
+
+  .display-xl {
+    font-family: var(--font-display);
+    font-size: clamp(2.75rem, 7vw, 6.5rem);
+    line-height: 0.92;
+    letter-spacing: -0.025em;
+    font-weight: 400;
+  }
+
+  .display-lg {
+    font-family: var(--font-display);
+    font-size: clamp(2.1rem, 4.4vw, 3.9rem);
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+    font-weight: 400;
+  }
+
+  .display-md {
+    font-family: var(--font-display);
+    font-size: clamp(1.55rem, 2.4vw, 2.1rem);
+    line-height: 1.06;
+    letter-spacing: -0.015em;
+    font-weight: 400;
+  }
+
+  .btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    height: 2.875rem;
+    padding-inline: 1.375rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    border-radius: 9999px;
+    transition:
+      background-color 180ms var(--ease-out),
+      color 180ms var(--ease-out),
+      border-color 180ms var(--ease-out),
+      transform 160ms var(--ease-out);
+  }
+
+  /* Presión: el usuario decide, el sistema responde rápido */
+  .btn:active {
+    transform: scale(0.97);
+    transition: transform 90ms var(--ease-out);
+  }
+
+  .btn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+
+  .btn-ink {
+    background-color: var(--color-ink);
+    color: var(--color-bone);
+  }
+
+  .btn-line {
+    border: 1px solid color-mix(in oklab, var(--color-ink) 22%, transparent);
+    color: var(--color-ink);
+  }
+
+  .btn-bone {
+    border: 1px solid color-mix(in oklab, var(--color-bone) 32%, transparent);
+    color: var(--color-bone);
+  }
+
+  .btn-paper {
+    background-color: var(--color-bone);
+    color: var(--color-ink);
+  }
+
+  /* Botón de icono (menú móvil) */
+  .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 2.75rem;
+    width: 2.75rem;
+    border-radius: 9999px;
+    border: 1px solid color-mix(in oklab, var(--color-ink) 20%, transparent);
+    color: var(--color-ink);
+    transition:
+      background-color 160ms var(--ease-out),
+      border-color 160ms var(--ease-out),
+      color 160ms var(--ease-out);
+  }
+
+  /* Hover solo donde hay puntero fino: en táctil queda pegado al tap */
+  @media (hover: hover) and (pointer: fine) {
+    .btn-ink:hover {
+      background-color: var(--color-iodine);
+    }
+
+    .btn-line:hover {
+      border-color: var(--color-ink);
+      background-color: var(--color-ink);
+      color: var(--color-bone);
+    }
+
+    .btn-bone:hover {
+      background-color: var(--color-bone);
+      color: var(--color-ink);
+    }
+
+    .btn-paper:hover {
+      background-color: var(--color-iodine-soft);
+      color: var(--color-bone);
+    }
+
+    .icon-btn:hover {
+      border-color: var(--color-ink);
+      background-color: var(--color-ink);
+      color: var(--color-bone);
+    }
+  }
+
+  /* Nav condensada: transición corta, misma curva que el resto */
+  .nav-shell {
+    transition:
+      background-color 200ms var(--ease-out),
+      border-color 200ms var(--ease-out);
+  }
+
+  /* Nav condensada al scrollear: fondo sólido, sin blur */
+  .nav-shell-scrolled {
+    background-color: var(--color-bone);
+    border-bottom-color: color-mix(in oklab, var(--color-ink) 12%, transparent);
+  }
+
+  .nav-link {
+    position: relative;
+    padding-block: 0.25rem;
+    transition: color 160ms var(--ease-out);
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 1px;
+    width: 100%;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 260ms var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .nav-link:hover::after {
+      transform: scaleX(1);
+    }
+  }
+
+  .nav-link:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  /* Palabras partidas para el stagger: el nombre accesible vive en el heading */
+  .split-word {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    padding-block: 0.08em;
+    margin-block: -0.08em;
+  }
+
+  .split-word-inner {
+    display: inline-block;
+  }
+
+  /* Ficha de espécimen: marcas de esquina sin SVG */
+  .specimen {
+    position: relative;
+  }
+
+  .specimen::before,
+  .specimen::after {
+    content: '';
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-color: color-mix(in oklab, var(--color-ink) 45%, transparent);
+    border-style: solid;
+    border-width: 0;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .specimen::before {
+    top: 0;
+    left: 0;
+    border-top-width: 1px;
+    border-left-width: 1px;
+  }
+
+  .specimen::after {
+    bottom: 0;
+    right: 0;
+    border-bottom-width: 1px;
+    border-right-width: 1px;
+  }
+
+  /* Pasos del método: todos legibles; el activo se distingue por contraste y punto */
+  .method-step[data-active='false'] .method-step-title {
+    color: var(--color-graphite);
+  }
+
+  .method-step[data-active='true'] .method-step-title {
+    color: var(--color-ink);
+  }
+
+  .method-dot {
+    position: relative;
+    transition:
+      transform 280ms var(--ease-out),
+      background-color 280ms var(--ease-out),
+      border-color 280ms var(--ease-out);
+  }
+
+  /* Anillo en pseudo-elemento: box-shadow repintaría en cada frame */
+  .method-dot::after {
+    content: '';
+    position: absolute;
+    inset: -5px;
+    border-radius: 9999px;
+    background-color: color-mix(in oklab, var(--color-iodine) 16%, transparent);
+    opacity: 0;
+    transform: scale(0.2);
+    transition:
+      transform 280ms var(--ease-out),
+      opacity 280ms var(--ease-out);
+  }
+
+  .method-step[data-active='true'] .method-dot {
+    background-color: var(--color-iodine);
+    border-color: var(--color-iodine);
+    transform: scale(1.35);
+  }
+
+  .method-step[data-active='true'] .method-dot::after {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  /* Barra de etapa: transform para no disparar layout */
+  .method-bar-fill {
+    transform-origin: left center;
+    transition: transform 280ms var(--ease-out);
+  }
+
+  /* Línea continua del método: avanza por etapa, igual que la barra */
+  .method-line-fill {
+    transform: scaleY(0);
+    transform-origin: top center;
+    transition: transform 280ms var(--ease-out);
+  }
+
+  /* FAQ sin JS: details + grid animation */
+  .faq-item summary {
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-question {
+    transition: color 160ms var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .faq-item summary:hover .faq-question {
+      color: var(--color-iodine);
+    }
+  }
+
+  .faq-answer {
+    overflow: hidden;
+  }
+
+  .faq-icon {
+    transition: transform 240ms var(--ease-out);
+  }
+
+  /* Durante el cierre el <details> sigue abierto: el icono vuelve ya. */
+  .faq-item[open]:not(.is-closing) .faq-icon {
+    transform: rotate(45deg);
+  }
+
+  .faq-item.is-closing .faq-icon {
+    transition-duration: 180ms;
+  }
+
+  /* Formulario: base discreta, foco que barre y errores sin saltos de layout */
+  .field-control {
+    display: block;
+    width: 100%;
+    padding-block: 0.5rem;
+    border: 0;
+    border-bottom: 1px solid color-mix(in oklab, var(--color-ink) 18%, transparent);
+    border-radius: 0;
+    background-color: transparent;
+    color: var(--color-ink);
+    font-family: inherit;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    transition: border-color 160ms var(--ease-out);
+  }
+
+  .field-control::placeholder {
+    color: color-mix(in oklab, var(--color-graphite) 55%, transparent);
+  }
+
+  .field-control:focus {
+    outline: none;
+  }
+
+  .field-control:focus-visible {
+    outline: 2px solid var(--color-iodine);
+    outline-offset: 3px;
+  }
+
+  .field-control option {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  .field-line {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 1px;
+    background-color: var(--color-iodine);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 220ms var(--ease-out);
+    pointer-events: none;
+  }
+
+  .field-control-wrap:focus-within .field-line {
+    transform: scaleX(1);
+  }
+
+  .field[data-invalid='true'] .field-line {
+    background-color: var(--color-error);
+    transform: scaleX(1);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .field-control-wrap:hover .field-control:not(:focus) {
+      border-bottom-color: color-mix(in oklab, var(--color-ink) 42%, transparent);
+    }
+  }
+
+  .field-note {
+    min-height: 1rem;
+    opacity: 0;
+    transform: translateY(-3px);
+    transition:
+      opacity 160ms var(--ease-out),
+      transform 160ms var(--ease-out);
+  }
+
+  .field[data-invalid='true'] .field-note {
+    opacity: 1;
+    transform: none;
+  }
+
+  [data-counter][data-near='true'] {
+    color: var(--color-error);
+  }
+
+  /* Select: nativo sin JS, lista propia cuando JS lo mejora */
+  [data-select]:not([data-enhanced='true']) .select-trigger {
+    display: none;
+  }
+
+  [data-select] .select-list {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  [data-select][data-enhanced='true'] .select-native {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  [data-select][data-enhanced='true'] .select-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .select-chevron {
+    width: 7px;
+    height: 7px;
+    flex: none;
+    border-right: 1px solid currentColor;
+    border-bottom: 1px solid currentColor;
+    transform: rotate(45deg) translate(-1px, -1px);
+    transition: transform 180ms var(--ease-out);
+  }
+
+  [data-select][data-open='true'] .select-chevron {
+    transform: rotate(225deg) translate(-1px, -1px);
+  }
+
+  .select-list {
+    position: absolute;
+    z-index: 20;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    max-height: 14rem;
+    overflow-y: auto;
+    margin: 0;
+    padding: 0.25rem;
+    list-style: none;
+    border: 1px solid color-mix(in oklab, var(--color-ink) 14%, transparent);
+    background-color: var(--color-paper);
+    box-shadow: 0 14px 30px -14px rgb(20 18 15 / 0.3);
+    transform: translateY(-4px) scale(0.98);
+    transform-origin: top center;
+    transition:
+      opacity 160ms var(--ease-out),
+      transform 160ms var(--ease-out),
+      visibility 160ms allow-discrete;
+  }
+
+  [data-select][data-open='true'] .select-list {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+    transition-duration: 180ms;
+  }
+
+  @starting-style {
+    [data-select][data-open='true'] .select-list {
+      opacity: 0;
+      transform: translateY(-4px) scale(0.98);
+    }
+  }
+
+  .select-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.625rem 0.75rem;
+    border-radius: 2px;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    color: var(--color-graphite);
+    cursor: pointer;
+    transition:
+      background-color 120ms ease,
+      color 120ms ease;
+  }
+
+  .select-option[aria-selected='true'] {
+    color: var(--color-ink);
+  }
+
+  .select-option[aria-selected='true']::after {
+    content: '✓';
+    color: var(--color-iodine);
+  }
+
+  .select-option[data-active='true'] {
+    background-color: color-mix(in oklab, var(--color-iodine) 12%, transparent);
+    color: var(--color-ink);
+  }
+
+  .select-option:active {
+    transform: scale(0.99);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .select-option:hover {
+      background-color: color-mix(in oklab, var(--color-iodine) 10%, transparent);
+      color: var(--color-ink);
+    }
+  }
+
+  .form-honeypot {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  /* Envío: crossfade con blur para no ver dos estados superpuestos */
+  .btn-content {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    transition:
+      filter 200ms ease,
+      opacity 200ms ease;
+  }
+
+  .btn[data-busy='true'] .btn-content {
+    filter: blur(2px);
+    opacity: 0.45;
+  }
+
+  .btn-spinner {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 14px;
+    height: 14px;
+    margin: -7px 0 0 -7px;
+    border: 1.5px solid currentColor;
+    border-top-color: transparent;
+    border-radius: 9999px;
+    opacity: 0;
+    transition: opacity 140ms ease;
+  }
+
+  .btn[data-busy='true'] .btn-spinner {
+    opacity: 1;
+    animation: btn-spin 600ms linear infinite;
+  }
+
+  .btn-check {
+    display: none;
+    font-size: 1rem;
+    line-height: 1;
+  }
+
+  .btn[data-sent='true'] .btn-icon-arrow {
+    display: none;
+  }
+
+  .btn[data-sent='true'] .btn-check {
+    display: inline;
+  }
+
+  .btn[data-sent='true'] {
+    background-color: var(--color-iodine);
+  }
+
+  @keyframes btn-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .form-status {
+    opacity: 0;
+    transform: translateY(6px);
+    filter: blur(2px);
+    transition:
+      opacity 240ms var(--ease-out),
+      transform 240ms var(--ease-out),
+      filter 240ms var(--ease-out);
+  }
+
+  .form-status[data-visible='true'] {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+
+  .form-status[data-state='success'] {
+    color: var(--color-iodine);
+  }
+
+  .form-status[data-state='success']::before {
+    content: '✓ ';
+  }
+
+  .form-status[data-state='error'] {
+    color: var(--color-error);
+  }
+
+  /* Hero: el estado inicial también vive en CSS para que el primer paint no
+     muestre el contenido final antes de que GSAP lo oculte. Con reduced motion
+     no se aplica: initMotion() no anima y el contenido debe quedar visible. */
+  @media (prefers-reduced-motion: no-preference) {
+    .js [data-split-heading],
+    .js [data-hero-item] {
+      opacity: 0;
+    }
+
+    .js [data-parallax] {
+      clip-path: inset(0 0 100% 0);
+    }
+  }
+
+  /* Reveals: el estado inicial vive en CSS (clase .js) para no parpadear.
+     Los activa un IntersectionObserver desde motion.ts. */
+  .js [data-reveal-item] {
+    opacity: 0;
+    transform: translateY(10px);
+    transition:
+      opacity 400ms var(--ease-out),
+      transform 400ms var(--ease-out);
+  }
+
+  .js [data-reveal-item].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Menú móvil: opacidad, sin display binario, y sale igual que entra */
+  [data-menu-panel] {
+    display: none;
+    opacity: 0;
+    transition:
+      opacity 180ms var(--ease-out),
+      display 180ms allow-discrete;
+  }
+
+  [data-menu-panel][data-open='true'] {
+    display: block;
+    opacity: 1;
+  }
+
+  @starting-style {
+    [data-menu-panel][data-open='true'] {
+      opacity: 0;
+    }
+  }
+}
+
+/* Lenis: el scroll lo maneja la librería, no el navegador */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Menos movimiento, no menos feedback: se conservan color y opacidad */
+  .js [data-reveal-item] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .btn:active {
+    transform: none;
+  }
+
+  .btn,
+  .method-dot,
+  .method-dot::after,
+  .method-bar-fill,
+  .method-line-fill,
+  .faq-icon,
+  .nav-link::after,
+  .field-line,
+  .field-note,
+  .field-control,
+  .select-list,
+  .select-option,
+  .select-chevron,
+  .btn-content,
+  .btn-spinner,
+  .form-status,
+  [data-menu-panel] {
+    transition-property: color, background-color, border-color, opacity;
+    transition-duration: 120ms;
+  }
+}

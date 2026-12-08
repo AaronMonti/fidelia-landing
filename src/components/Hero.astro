@@ -1,0 +1,76 @@
+---
+import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import starchWheat from '../assets/img/starch-wheat.jpg';
+import { site } from '../lib/site';
+---
+
+<section id="inicio" class="relative pt-[68px]">
+  <div class="grid lg:min-h-[calc(100svh-68px)] lg:grid-cols-12">
+    <div
+      class="flex flex-col justify-center px-6 py-14 md:px-10 lg:col-span-6 lg:py-20 lg:pl-[max(1.5rem,calc((100vw-1440px)/2+2.5rem))]"
+    >
+      <p class="label" data-hero-item>consultoría · ingeniería de alimentos</p>
+
+      <h1 class="display-xl mt-6 max-w-[15ch]" data-split-heading>
+        Que el lote 500 salga igual al primero.
+      </h1>
+
+      <p class="mt-7 max-w-[40ch] text-base leading-relaxed text-graphite md:text-[1.0625rem]" data-hero-item>
+        Trabajamos con empresas de alimentos para que un producto salga bien una vez y salga
+        igual siempre. Formulación, proceso, escalado e inocuidad, con criterio de planta.
+      </p>
+
+      <div class="mt-9 flex flex-wrap items-center gap-3" data-hero-item>
+        <a href="#contacto" class="btn btn-ink" data-anchor data-contact-topic="diagnostico">
+          Agendar un diagnóstico
+          <Icon name="solar:arrow-right-up-linear" class="h-4 w-4" aria-hidden="true" />
+        </a>
+        <a href="#servicios" class="btn btn-line" data-anchor>Ver servicios</a>
+      </div>
+    </div>
+
+    <figure class="relative lg:col-span-6">
+      <div
+        class="specimen relative aspect-[4/3] overflow-hidden sm:aspect-[16/10] lg:absolute lg:inset-0 lg:aspect-auto"
+      >
+        <div class="absolute inset-0" data-parallax>
+          <Image
+            src={starchWheat}
+            alt="Micrografía de gránulos de almidón de trigo: formas ovaladas y agrietadas con bordes iridiscentes sobre fondo cálido."
+            class="h-full w-full object-cover"
+            widths={[640, 960, 1440, 1920]}
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            loading="eager"
+            fetchpriority="high"
+            data-hero-media
+          />
+        </div>
+        <div
+          class="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-ink/75 via-ink/25 to-transparent"
+          aria-hidden="true"
+        >
+        </div>
+
+        <figcaption
+          class="absolute inset-x-4 bottom-4 flex items-baseline justify-between gap-4 text-bone lg:inset-x-6 lg:bottom-6"
+        >
+          <span class="label max-w-[26ch] text-bone/90">
+            fig. 01 — gránulos de almidón de trigo, luz transmitida
+          </span>
+          <span class="label hidden text-bone/75 sm:inline">400×</span>
+        </figcaption>
+      </div>
+    </figure>
+  </div>
+
+  <div class="border-t border-ink/12">
+    <div
+      class="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-x-10 gap-y-2 px-6 py-4 md:px-10"
+    >
+      <span class="label">{site.location}</span>
+      <span class="label hidden sm:inline">proyectos en planta y en línea</span>
+      <span class="label">02 ingenieras en alimentos</span>
+    </div>
+  </div>
+</section>

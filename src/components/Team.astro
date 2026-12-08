@@ -1,0 +1,52 @@
+---
+import { people } from '../lib/site';
+---
+
+<section id="nosotras" class="border-t border-ink/12 py-20 md:py-28">
+  <div class="mx-auto max-w-[1440px] px-6 md:px-10">
+    <div class="grid gap-8 lg:grid-cols-12">
+      <div class="lg:col-span-5">
+        <p class="label" data-reveal-item>05 — nosotras</p>
+        <h2 class="display-lg mt-5 max-w-[13ch]" data-split-heading>
+          Dos ingenieras, un solo criterio.
+        </h2>
+      </div>
+      <p
+        class="max-w-[40ch] text-sm leading-relaxed text-graphite lg:col-span-5 lg:col-start-8"
+        data-reveal-item
+      >
+        No hay equipo de cuentas ni intermediarios: quien diagnostica es quien después está en la
+        planta el día de la primera producción.
+      </p>
+    </div>
+
+    <!-- Dos columnas iguales: misma jerarquía, mismo tamaño de retrato -->
+    <div class="mt-14 grid gap-x-8 gap-y-14 border-t border-ink/12 pt-12 sm:grid-cols-2 lg:gap-x-10">
+      {
+        people.map((person, index) => (
+          <article data-reveal-item>
+            <!-- TODO: reemplazar este marco por la fotografía real (ratio 4/5, luz natural, fondo neutro) -->
+            <figure>
+              <div class="specimen relative aspect-[4/5] w-full max-w-[320px] overflow-hidden border border-ink/12 bg-tan/25">
+                <div class="absolute inset-0 flex flex-col items-center justify-center gap-2 px-4 text-center">
+                  <span class="label text-[0.6875rem] text-graphite">retrato pendiente</span>
+                  <span class="font-mono text-[0.625rem] tracking-[0.14em] text-graphite uppercase">
+                    ratio 4 / 5
+                  </span>
+                </div>
+              </div>
+            </figure>
+
+            <p class="label mt-6">
+              {String(index + 1).padStart(2, '0')} — <span class="text-iodine">{person.role}</span>
+            </p>
+            <h3 class="display-md mt-3">{person.name}</h3>
+            <p class="mt-4 max-w-[42ch] text-[0.95rem] leading-relaxed text-graphite">
+              {person.bio}
+            </p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

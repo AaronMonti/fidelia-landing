@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import Credentials from '../components/Credentials.astro';
+import Pains from '../components/Pains.astro';
+import Services from '../components/Services.astro';
+import Method from '../components/Method.astro';
+import Team from '../components/Team.astro';
+import Deliverables from '../components/Deliverables.astro';
+import Faq from '../components/Faq.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+
+const title = 'Fidelia — Consultoría en ingeniería de alimentos';
+const description =
+  'Consultoría para empresas de alimentos: formulación, escalado a planta, inocuidad y rotulado. Dos ingenieras en alimentos, sin intermediarios.';
+---
+
+<Base title={title} description={description}>
+  <Nav />
+  <main id="contenido">
+    <Hero />
+    <Credentials />
+    <Pains />
+    <Services />
+    <Method />
+    <Team />
+    <Deliverables />
+    <Faq />
+    <Contact />
+  </main>
+  <Footer />
+</Base>

@@ -1,0 +1,478 @@
+---
+import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import sugarCrystals from '../assets/img/sugar-crystals.jpg';
+import { contact, contactForm, site } from '../lib/site';
+
+const whatsapp = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
+  'Hola, les escribo por un proyecto. El problema es:'
+)}`;
+const endpoint = `${import.meta.env.BASE_URL}contacto.php`;
+---
+
+<section id="contacto" class="relative isolate overflow-hidden bg-ink text-bone">
+  <div class="absolute inset-0 -z-10" aria-hidden="true">
+    <Image
+      src={sugarCrystals}
+      alt=""
+      class="h-full w-full object-cover opacity-55"
+      widths={[640, 1024, 1440]}
+      sizes="100vw"
+      quality={62}
+      loading="lazy"
+    />
+    <div class="absolute inset-0 bg-gradient-to-r from-ink via-ink/90 to-ink/40"></div>
+  </div>
+
+  <div
+    class="relative mx-auto grid max-w-[1440px] gap-12 px-6 py-24 md:px-10 md:py-32 lg:grid-cols-12 lg:gap-16"
+  >
+    <div class="lg:col-span-5">
+      <p class="label text-bone/60" data-reveal-item>08 — contacto</p>
+      <h2 class="display-xl mt-6 max-w-[14ch]" data-split-heading>{contact.headline}</h2>
+      <p class="mt-6 max-w-[46ch] text-base leading-relaxed text-bone/75" data-reveal-item>
+        {contact.sub}
+      </p>
+
+      <div class="mt-10" data-reveal-item>
+        <a href={whatsapp} class="btn btn-bone" target="_blank" rel="noopener noreferrer">
+          Abrir WhatsApp
+          <Icon name="solar:chat-round-linear" class="h-4 w-4" aria-hidden="true" />
+        </a>
+      </div>
+
+      <dl class="mt-14 grid gap-6 border-t border-bone/15 pt-8 sm:grid-cols-3" data-reveal-item>
+        <div>
+          <dt class="label text-bone/60">mail</dt>
+          <dd class="mt-2 text-sm">{site.email}</dd>
+        </div>
+        <div>
+          <dt class="label text-bone/60">whatsapp</dt>
+          <dd class="mt-2 text-sm">{site.whatsappLabel}</dd>
+        </div>
+        <div>
+          <dt class="label text-bone/60">base</dt>
+          <dd class="mt-2 flex items-center gap-2 text-sm text-bone/85">
+            <Icon name="solar:map-point-linear" class="h-4 w-4 shrink-0" aria-hidden="true" />
+            {site.location}
+          </dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="lg:col-span-7" data-reveal-item>
+      <div class="border border-ink/10 bg-paper p-6 text-ink sm:p-9">
+        <p class="label">{contactForm.label}</p>
+        <h3 class="display-md mt-3">{contactForm.title}</h3>
+
+        <form
+          class="mt-8 grid gap-x-6 gap-y-5 sm:grid-cols-2"
+          action={endpoint}
+          method="post"
+          data-contact-form
+          data-message-error={contactForm.error}
+          data-message-sending={contactForm.sending}
+          data-message-sent={contactForm.sent}
+        >
+          <div class="field" data-field="name">
+            <label class="label" for="contacto-nombre">{contactForm.name}</label>
+            <div class="field-control-wrap relative mt-2">
+              <input
+                id="contacto-nombre"
+                class="field-control"
+                type="text"
+                name="name"
+                autocomplete="name"
+                maxlength="100"
+                placeholder={contactForm.namePlaceholder}
+                required
+              />
+              <span class="field-line" aria-hidden="true"></span>
+            </div>
+            <p class="field-note mt-1 text-xs text-error" data-error-for="name"></p>
+          </div>
+
+          <div class="field" data-field="email">
+            <label class="label" for="contacto-email">{contactForm.email}</label>
+            <div class="field-control-wrap relative mt-2">
+              <input
+                id="contacto-email"
+                class="field-control"
+                type="email"
+                name="email"
+                autocomplete="email"
+                inputmode="email"
+                maxlength="254"
+                placeholder={contactForm.emailPlaceholder}
+                required
+              />
+              <span class="field-line" aria-hidden="true"></span>
+            </div>
+            <p class="field-note mt-1 text-xs text-error" data-error-for="email"></p>
+          </div>
+
+          <div class="field sm:col-span-2" data-field="topic">
+            <label class="label" id="contacto-motivo-label" for="contacto-motivo">
+              {contactForm.topic}
+            </label>
+            <div class="field-control-wrap relative mt-2" data-select data-open="false">
+              <select
+                id="contacto-motivo"
+                class="field-control select-native appearance-none pr-7"
+                name="topic"
+                required
+              >
+                {
+                  contactForm.topics.map((topic) => (
+                    <option value={topic.value}>{topic.label}</option>
+                  ))
+                }
+              </select>
+              <button
+                id="contacto-motivo-trigger"
+                class="field-control select-trigger"
+                type="button"
+                data-select-trigger
+                aria-haspopup="listbox"
+                aria-expanded="false"
+                aria-controls="contacto-motivo-listbox"
+              >
+                <span data-select-value></span>
+                <span class="select-chevron" aria-hidden="true"></span>
+              </button>
+              <span class="field-line" aria-hidden="true"></span>
+              <ul
+                id="contacto-motivo-listbox"
+                class="select-list"
+                role="listbox"
+                aria-labelledby="contacto-motivo-label"
+                tabindex="-1"
+                data-select-list
+              >
+                {
+                  contactForm.topics.map((topic, index) => (
+                    <li
+                      id={`contacto-motivo-opt-${topic.value}`}
+                      class="select-option"
+                      role="option"
+                      data-value={topic.value}
+                      data-active={index === 0 ? 'true' : 'false'}
+                      aria-selected={index === 0 ? 'true' : 'false'}
+                    >
+                      {topic.label}
+                    </li>
+                  ))
+                }
+              </ul>
+            </div>
+            <p class="field-note mt-1 text-xs text-error" data-error-for="topic"></p>
+          </div>
+
+          <div class="field sm:col-span-2" data-field="message">
+            <label class="label" for="contacto-mensaje">{contactForm.message}</label>
+            <div class="field-control-wrap relative mt-2">
+              <textarea
+                id="contacto-mensaje"
+                class="field-control min-h-32 resize-y"
+                name="message"
+                rows="5"
+                maxlength="4000"
+                placeholder={contactForm.messagePlaceholder}
+                required
+              ></textarea>
+              <span class="field-line" aria-hidden="true"></span>
+            </div>
+            <div class="mt-1 flex items-start justify-between gap-4">
+              <p class="field-note text-xs text-error" data-error-for="message"></p>
+              <span class="label shrink-0 text-graphite/60" data-counter>0 / 4000</span>
+            </div>
+          </div>
+
+          <div class="form-honeypot" aria-hidden="true">
+            <label for="contacto-website">Website</label>
+            <input id="contacto-website" type="text" name="website" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="mt-1 flex flex-wrap items-center gap-x-5 gap-y-3 sm:col-span-2">
+            <button type="submit" class="btn btn-ink" data-submit>
+              <span class="btn-content" data-btn-content>
+                <span data-submit-label>{contactForm.submit}</span>
+                <Icon name="solar:arrow-right-up-linear" class="btn-icon-arrow h-4 w-4" aria-hidden="true" />
+                <span class="btn-check" aria-hidden="true">✓</span>
+              </span>
+              <span class="btn-spinner" aria-hidden="true"></span>
+            </button>
+            <p
+              class="form-status text-sm"
+              role="status"
+              aria-live="polite"
+              data-form-status
+              data-visible="false"
+              data-state="idle"
+            ></p>
+          </div>
+
+          <p class="label text-graphite/80 sm:col-span-2">{contactForm.privacy}</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+
+  if (form) {
+    const status = form.querySelector<HTMLElement>('[data-form-status]');
+    const submit = form.querySelector<HTMLButtonElement>('[data-submit]');
+    const submitLabel = form.querySelector<HTMLElement>('[data-submit-label]');
+    const submitCopy = submitLabel?.textContent?.trim() ?? '';
+    const errorCopy = form.dataset.messageError ?? '';
+    const sendingCopy = form.dataset.messageSending ?? '';
+    const sentCopy = form.dataset.messageSent ?? '';
+    const message = form.querySelector<HTMLTextAreaElement>('textarea[name="message"]');
+    const counter = form.querySelector<HTMLElement>('[data-counter]');
+
+    let setTopic = (_value: string) => {};
+    let syncTopic = () => {};
+
+    const setStatus = (text: string, state: string) => {
+      if (!status) return;
+      status.textContent = text;
+      status.dataset.state = state;
+      status.dataset.visible = text ? 'true' : 'false';
+    };
+
+    const resetSubmit = () => {
+      if (!submit || !submitLabel) return;
+      submit.dataset.busy = 'false';
+      delete submit.dataset.sent;
+      submit.removeAttribute('aria-busy');
+      submit.disabled = false;
+      submitLabel.textContent = submitCopy;
+    };
+
+    const clearError = (field: string) => {
+      form.querySelector(`[data-field="${field}"]`)?.removeAttribute('data-invalid');
+      const note = form.querySelector(`[data-error-for="${field}"]`);
+      if (note) note.textContent = '';
+    };
+
+    const updateCounter = () => {
+      if (!counter || !message) return;
+      const length = message.value.length;
+      counter.textContent = `${length} / 4000`;
+      counter.dataset.near = String(length > 3600);
+    };
+
+    form.querySelectorAll<HTMLElement>('[data-field]').forEach((field) => {
+      field.dataset.invalid = 'false';
+    });
+    setStatus('', 'idle');
+    updateCounter();
+
+    form.querySelectorAll('input, select, textarea').forEach((control) => {
+      control.addEventListener('input', () => {
+        const field = control.closest<HTMLElement>('[data-field]');
+        if (field?.dataset.field) clearError(field.dataset.field);
+        resetSubmit();
+        updateCounter();
+      });
+    });
+
+    // Select nativo hasta que JS pueda levantar la versión personalizada.
+    const selectField = form.querySelector<HTMLElement>('[data-select]');
+    if (selectField) {
+      const native = selectField.querySelector<HTMLSelectElement>('select');
+      const trigger = selectField.querySelector<HTMLButtonElement>('[data-select-trigger]');
+      const list = selectField.querySelector<HTMLElement>('[data-select-list]');
+      const valueLabel = selectField.querySelector<HTMLElement>('[data-select-value]');
+      const label = form.querySelector<HTMLLabelElement>('label[for="contacto-motivo"]');
+
+      if (native && trigger && list && valueLabel) {
+        const options = [...list.querySelectorAll<HTMLElement>('[role="option"]')];
+        let activeIndex = 0;
+
+        selectField.dataset.enhanced = 'true';
+        native.required = false;
+        native.tabIndex = -1;
+        native.setAttribute('aria-hidden', 'true');
+        if (label) label.htmlFor = trigger.id;
+
+        const syncValue = (value: string) => {
+          native.value = value;
+          const selected = options.find((option) => option.dataset.value === value);
+          valueLabel.textContent = selected?.textContent?.trim() ?? '';
+          options.forEach((option) => {
+            option.setAttribute('aria-selected', String(option.dataset.value === value));
+          });
+        };
+
+        const setActive = (index: number) => {
+          activeIndex = (index + options.length) % options.length;
+          options.forEach((option, position) => {
+            option.dataset.active = String(position === activeIndex);
+          });
+          trigger.setAttribute('aria-activedescendant', options[activeIndex].id);
+        };
+
+        const close = () => {
+          if (selectField.dataset.open !== 'true') return;
+          selectField.dataset.open = 'false';
+          trigger.setAttribute('aria-expanded', 'false');
+          trigger.removeAttribute('aria-activedescendant');
+        };
+
+        const open = () => {
+          if (selectField.dataset.open === 'true') return;
+          selectField.dataset.open = 'true';
+          trigger.setAttribute('aria-expanded', 'true');
+          const selectedIndex = options.findIndex((option) => option.dataset.value === native.value);
+          setActive(selectedIndex < 0 ? 0 : selectedIndex);
+        };
+
+        const choose = (index: number) => {
+          const option = options[index];
+          if (!option?.dataset.value) return;
+          syncValue(option.dataset.value);
+          close();
+          trigger.focus();
+          clearError('topic');
+          resetSubmit();
+        };
+
+        trigger.addEventListener('click', () => {
+          if (selectField.dataset.open === 'true') close();
+          else open();
+        });
+
+        trigger.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape' || event.key === 'Tab') {
+            close();
+            return;
+          }
+
+          if (event.key === 'ArrowDown' || event.key === 'ArrowUp' || event.key === 'Home' || event.key === 'End') {
+            event.preventDefault();
+            if (selectField.dataset.open !== 'true') {
+              open();
+              return;
+            }
+            if (event.key === 'Home') setActive(0);
+            else if (event.key === 'End') setActive(options.length - 1);
+            else setActive(activeIndex + (event.key === 'ArrowDown' ? 1 : -1));
+            return;
+          }
+
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            if (selectField.dataset.open === 'true') choose(activeIndex);
+            else open();
+          }
+        });
+
+        options.forEach((option, index) => {
+          option.addEventListener('click', () => choose(index));
+          option.addEventListener('pointermove', () => setActive(index));
+        });
+
+        document.addEventListener('pointerdown', (event) => {
+          if (selectField.dataset.open === 'true' && !selectField.contains(event.target as Node)) close();
+        });
+
+        syncValue(native.value);
+        setTopic = (value: string) => {
+          syncValue(value);
+          close();
+        };
+        syncTopic = () => syncValue(native.value);
+      }
+    }
+
+    document.querySelectorAll('[data-contact-topic]').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        setTopic(trigger.getAttribute('data-contact-topic') ?? 'consulta');
+      });
+    });
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      form.querySelectorAll<HTMLElement>('[data-field]').forEach((field) => {
+        if (field.dataset.field) clearError(field.dataset.field);
+      });
+      setStatus('', 'idle');
+
+      if (submit && submitLabel) {
+        submit.disabled = true;
+        submit.dataset.busy = 'true';
+        submit.setAttribute('aria-busy', 'true');
+        submitLabel.textContent = sendingCopy;
+      }
+
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: {
+            Accept: 'application/json',
+            'X-Requested-With': 'XMLHttpRequest',
+          },
+        });
+        const data = await response.json();
+
+        if (!response.ok || !data.ok) {
+          const errors = data.errors ?? {};
+          const fields = Object.keys(errors);
+
+          fields.forEach((field) => {
+            const wrapper = form.querySelector<HTMLElement>(`[data-field="${field}"]`);
+            const note = form.querySelector(`[data-error-for="${field}"]`);
+            if (wrapper) {
+              wrapper.dataset.invalid = 'true';
+              wrapper.animate(
+                [
+                  { transform: 'translateX(0)' },
+                  { transform: 'translateX(-3px)' },
+                  { transform: 'translateX(3px)' },
+                  { transform: 'translateX(0)' },
+                ],
+                { duration: 200, easing: 'ease-out' }
+              );
+            }
+            if (note) note.textContent = errors[field];
+          });
+
+          setStatus(data.message ?? errorCopy, 'error');
+
+          if (fields.length) {
+            form
+              .querySelector<HTMLElement>(
+                `[data-field="${fields[0]}"] input, [data-field="${fields[0]}"] select, [data-field="${fields[0]}"] button`
+              )
+              ?.focus();
+          }
+          return;
+        }
+
+        form.reset();
+        syncTopic();
+        updateCounter();
+        if (submit && submitLabel) {
+          submit.dataset.sent = 'true';
+          submitLabel.textContent = sentCopy;
+        }
+        setStatus(data.message, 'success');
+      } catch {
+        setStatus(errorCopy, 'error');
+      } finally {
+        if (submit && submitLabel) {
+          submit.disabled = false;
+          submit.dataset.busy = 'false';
+          submit.removeAttribute('aria-busy');
+          submitLabel.textContent = submit.dataset.sent === 'true' ? sentCopy : submitCopy;
+        }
+      }
+    });
+  }
+</script>

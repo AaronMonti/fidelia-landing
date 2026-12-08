@@ -1,0 +1,66 @@
+---
+import { Image } from 'astro:assets';
+import starchPotato from '../assets/img/starch-potato.jpg';
+import { deliverables } from '../lib/site';
+---
+
+<section id="entregables" class="border-t border-ink/12 bg-paper">
+  <div class="grid lg:grid-cols-2">
+    <!-- A sangre: la imagen toma el borde izquierdo de la ventana -->
+    <figure class="relative aspect-[4/3] overflow-hidden sm:aspect-[16/9] lg:aspect-auto">
+      <Image
+        src={starchPotato}
+        alt="Micrografía de gránulos de almidón de papa: gránulos grandes con anillos concéntricos y algunos fracturados."
+        class="absolute inset-0 h-full w-full object-cover"
+        widths={[640, 960, 1440, 1920]}
+        sizes="(min-width: 1024px) 50vw, 100vw"
+        loading="lazy"
+      />
+      <div
+        class="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/10 to-transparent"
+        aria-hidden="true"
+      >
+      </div>
+      <figcaption
+        class="label absolute inset-x-6 bottom-6 max-w-[30ch] text-[0.6875rem] text-bone/90 lg:inset-x-10 lg:bottom-10"
+      >
+        fig. 02 — gránulos de almidón de papa, anillos de crecimiento
+      </figcaption>
+    </figure>
+
+    <div
+      class="px-6 py-20 md:px-10 lg:py-28 lg:pl-12 lg:pr-[max(2.5rem,calc((100vw-1440px)/2+2.5rem))] xl:pl-20"
+    >
+      <div class="max-w-[38rem]">
+        <p class="label" data-reveal-item>06 — entregables</p>
+        <h2 class="display-lg mt-5 max-w-[16ch]" data-split-heading>
+          Lo que queda en la empresa, no en una presentación.
+        </h2>
+        <p class="mt-6 max-w-[42ch] text-sm leading-relaxed text-graphite" data-reveal-item>
+          Cada proyecto cierra con documentación que se puede auditar, usar en planta y actualizar
+          cuando cambie un insumo.
+        </p>
+
+        <ol class="mt-10 border-t border-ink/12">
+          {
+            deliverables.map((item, index) => (
+              <li class="border-b border-ink/12 py-5" data-reveal-item>
+                <div class="flex items-baseline gap-4">
+                  <span class="label shrink-0 text-[0.6875rem] text-iodine">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <div>
+                    <h3 class="text-[1.0625rem] font-medium tracking-[-0.01em]">{item.title}</h3>
+                    <p class="mt-1 max-w-[52ch] text-sm leading-relaxed text-graphite">
+                      {item.body}
+                    </p>
+                  </div>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
